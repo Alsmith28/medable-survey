@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medable SDM Onboarding Feedback</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue:       #0061C2;
+    --blue-mid:   #0A84E0;
+    --blue-light: #EBF4FF;
+    --blue-border:#C2D9F0;
+    --charcoal:   #0D1B2A;
+    --body:       #2E3D4F;
+    --subtle:     #5A6E82;
+    --muted:      #8FA3B4;
+    --rule:       #E2EAF0;
+    --bg:         #F7FAFC;
+    --white:      #ffffff;
+    --green:      #12A05C;
+    --green-light:#E6F7EF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--blue);
+    height: 5px;
+    width: 100%;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 28px 0 24px;
+    margin-bottom: 28px;
+  }
+
+  .inner { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+
+  .brand {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: 0.02em;
+    margin-bottom: 16px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.3;
+    margin-bottom: 10px;
+  }
+
+  .header p {
+    font-size: 13.5px;
+    color: var(--subtle);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .anon-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--blue-border);
+  }
+
+  .anon-badge svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+  /* PROGRESS */
+  .progress-wrap { max-width: 640px; margin: 0 auto 20px; padding: 0 24px; }
+  .progress-label { font-size: 11px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .progress-track { height: 3px; background: var(--rule); border-radius: 2px; }
+  .progress-fill { height: 3px; background: var(--blue); border-radius: 2px; width: 0%; transition: width 0.4s ease; }
+
+  /* SECTION CARD */
+  .section-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .section-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-light);
+    border: 1px solid var(--blue-border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--charcoal);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+
+  /* QUESTIONS */
+  .q-block { margin-bottom: 22px; }
+  .q-block:last-child { margin-bottom: 0; }
+
+  .q-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--charcoal);
+    line-height: 1.55;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .q-num {
+    color: var(--muted);
+    font-weight: 400;
+    flex-shrink: 0;
+    min-width: 20px;
+  }
+
+  .required { color: var(--blue); margin-left: 2px; }
+
+  /* LINEAR SCALE */
+  .scale-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .scale-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 0 2px; }
+  .scale-buttons { display: flex; gap: 5px; }
+  .scale-buttons label { flex: 1; }
+  .scale-buttons input[type="radio"] { display: none; }
+  .scale-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--subtle);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: var(--bg);
+    user-select: none;
+    width: 100%;
+  }
+  .scale-buttons input[type="radio"]:checked + .scale-btn {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: white;
+    font-weight: 600;
+  }
+  .scale-btn:hover { border-color: var(--blue-mid); color: var(--blue); background: var(--blue-light); }
+
+  /* CHECKBOXES */
+  .cb-list { display: flex; flex-direction: column; gap: 6px; }
+  .cb-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    background: var(--bg);
+    font-size: 13px;
+    color: var(--body);
+    user-select: none;
+  }
+  .cb-item:hover { border-color: var(--blue-mid); background: var(--blue-light); }
+  .cb-item input[type="checkbox"] { display: none; }
+  .cb-box {
+    width: 16px; height: 16px;
+    border: 1.5px solid var(--muted);
+    border-radius: 4px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.12s ease;
+    background: white;
+  }
+  .cb-item input:checked ~ .cb-box {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+  .cb-item input:checked ~ .cb-box::after {
+    content: '';
+    width: 4px; height: 7px;
+    border: 2px solid white;
+    border-top: none; border-left: none;
+    transform: rotate(45deg) translateY(-1px);
+    display: block;
+  }
+  .cb-item input:checked ~ span { color: var(--charcoal); font-weight: 500; }
+  .cb-item.checked { border-color: var(--blue-border); background: var(--blue-light); }
+
+  /* TEXT INPUTS */
+  input[type="text"], textarea {
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--charcoal);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  input[type="text"]::placeholder, textarea::placeholder { color: var(--muted); }
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--blue-mid);
+    box-shadow: 0 0 0 3px rgba(10, 132, 224, 0.1);
+    background: white;
+  }
+  textarea { min-height: 90px; }
+
+  /* SUBMIT */
+  .submit-area { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+  .submit-btn {
+    width: 100%;
+    background: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    letter-spacing: 0.01em;
+  }
+  .submit-btn:hover { background: var(--blue-mid); }
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* THANK YOU */
+  .thank-you {
+    display: none;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 40px 28px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .ty-icon {
+    width: 52px; height: 52px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .ty-icon svg { width: 26px; height: 26px; stroke: var(--green); }
+  .thank-you h2 { font-size: 18px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px; }
+  .thank-you p { font-size: 13.5px; color: var(--subtle); line-height: 1.7; max-width: 400px; margin: 0 auto; }
+
+  /* VALIDATION */
+  .field-error { font-size: 11.5px; color: #D04040; margin-top: 5px; display: none; }
+  .q-block.has-error input[type="text"],
+  .q-block.has-error textarea { border-color: #D04040; }
+  .q-block.has-error .field-error { display: block; }
+
+  /* BOTTOM BAR */
+  .bottombar { background: var(--blue); height: 5px; position: fixed; bottom: 0; left: 0; right: 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<header class="header">
+  <div class="inner">
+    <div class="brand">Medable</div>
+    <h1>SDM Onboarding Feedback &amp; Reflection</h1>
+    <p>Thank you for completing the SDM onboarding program. This survey helps us continuously improve the experience for future team members. Honest and constructive feedback is encouraged and appreciated.</p>
+    <div class="anon-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Name is optional — responses can be anonymous
+    </div>
+  </div>
+</header>
+
+<div class="inner">
+  <div class="progress-wrap" style="padding:0; margin-bottom:20px;">
+    <div class="progress-label"><span id="progress-text">Getting started</span><span id="progress-pct">0%</span></div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+</div>
+
+<form id="survey-form" action="https://formspree.io/f/xpqbvpzk" method="POST" novalidate>
+<div class="inner">
+
+  <!-- SECTION 1 -->
+  <div class="section-card">
+    <div class="section-tag">Section 1 of 5</div>
+    <div class="section-title">Overall experience</div>
+
+    <div class="q-block" id="q-name">
+      <div class="q-label"><span class="q-num">—</span><span>Your name <span style="color:var(--muted); font-weight:400;">(optional)</span></span></div>
+      <input type="text" name="name" placeholder="e.g. Tan or Kat" autocomplete="name">
+    </div>
+
+    <div class="q-block" id="q1" data-required="scale">
+      <div class="q-label"><span class="q-num">1.</span><span>Overall, how would you rate your onboarding experience?<span class="required">*</span></span></div>
+      <div class="scale-wrap">
+        <div class="scale-buttons" id="scale1">
+          <label><input type="radio" name="q1" value="1"><span class="scale-btn">1</span></label>
+          <label><input type="radio" name="q1" value="2"><span class="scale-btn">2</span></label>
+          <label><input type="radio" name="q1" value="3"><span class="scale-btn">3</span></label>
+          <label><input type="radio" name="q1" value="4"><span class="scale-btn">4</span></label>
+          <label><input type="radio" name="q1" value="5"><span class="scale-btn">5</span></label>
+          <label><input type="radio" name="q1" value="6"><span class="scale-btn">6</span></label>
+          <label><input type="radio" name="q1" value="7"><span class="scale-btn">7</span></label>
+          <label><input type="radio" name="q1" value="8"><span class="scale-btn">8</span></label>
+          <label><input type="radio" name="q1" value="9"><span class="scale-btn">9</span></label>
+          <label><input type="radio" name="q1" value="10"><span class="scale-btn">10</span></label>
+        </div>
+        <div class="scale-labels"><span>Not great</span><span>Excellent</span></div>
+      </div>
+      <div class="field-error">Please select a rating.</div>
+    </div>
+
+    <div class="q-block" id="q2" data-required="scale">
+      <div class="q-label"><span class="q-num">2.</span><span>How prepared do you feel to begin your SDM role?<span class="required">*</span></span></div>
+      <div class="scale-wrap">
+        <div class="scale-buttons" id="scale2">
+          <label><input type="radio" name="q2" value="1"><span class="scale-btn">1</span></label>
+          <label><input type="radio" name="q2" value="2"><span class="scale-btn">2</span></label>
+          <label><input type="radio" name="q2" value="3"><span class="scale-btn">3</span></label>
+          <label><input type="radio" name="q2" value="4"><span class="scale-btn">4</span></label>
+          <label><input type="radio" name="q2" value="5"><span class="scale-btn">5</span></label>
+          <label><input type="radio" name="q2" value="6"><span class="scale-btn">6</span></label>
+          <label><input type="radio" name="q2" value="7"><span class="scale-btn">7</span></label>
+          <label><input type="radio" name="q2" value="8"><span class="scale-btn">8</span></label>
+          <label><input type="radio" name="q2" value="9"><span class="scale-btn">9</span></label>
+          <label><input type="radio" name="q2" value="10"><span class="scale-btn">10</span></label>
+        </div>
+        <div class="scale-labels"><span>Not ready</span><span>Fully prepared</span></div>
+      </div>
+      <div class="field-error">Please select a rating.</div>
+    </div>
+
+    <div class="q-block" id="q3" data-required="text">
+      <div class="q-label"><span class="q-num">3.</span><span>What part of onboarding helped you feel the most confident entering the role?<span class="required">*</span></span></div>
+      <input type="text" name="q3" placeholder="e.g. The accreditation process, call shadowing...">
+      <div class="field-error">Please share a brief answer.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section-card">
+    <div class="section-tag">Section 2 of 5</div>
+    <div class="section-title">Most valuable sessions</div>
+
+    <div class="q-block" id="q4" data-required="checkbox">
+      <div class="q-label"><span class="q-num">4.</span><span>Which sessions did you find most valuable? <span style="font-weight:400; color:var(--muted);">Select all that apply.<span class="required">*</span></span></span></div>
+      <div class="cb-list">
+        <label class="cb-item"><input type="checkbox" name="q4" value="SDM Overview"><span class="cb-box"></span><span>SDM Overview</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Salesforce Training"><span class="cb-box"></span><span>Salesforce Training</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="SalesLoft Training"><span class="cb-box"></span><span>SalesLoft Training</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Gong Call Reviews"><span class="cb-box"></span><span>Gong Call Reviews</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Meeting Booking Accreditation"><span class="cb-box"></span><span>Meeting Booking Accreditation</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Elevator Pitch Training"><span class="cb-box"></span><span>Elevator Pitch Training</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Copywriting & Messaging"><span class="cb-box"></span><span>Copywriting &amp; Messaging</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="LinkedIn / Prospecting Training"><span class="cb-box"></span><span>LinkedIn / Prospecting Training</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Product Reviews"><span class="cb-box"></span><span>Product Reviews</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Team Shadowing"><span class="cb-box"></span><span>Team Shadowing</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Leadership Sessions"><span class="cb-box"></span><span>Leadership Sessions</span></label>
+        <label class="cb-item"><input type="checkbox" name="q4" value="Other"><span class="cb-box"></span><span>Other</span></label>
+      </div>
+      <div class="field-error">Please select at least one option.</div>
+    </div>
+
+    <div class="q-block" id="q5" data-required="textarea">
+      <div class="q-label"><span class="q-num">5.</span><span>Why were those sessions valuable to you?<span class="required">*</span></span></div>
+      <textarea name="q5" placeholder="What made them stand out? What did you take away?"></textarea>
+      <div class="field-error">Please share your thoughts.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section-card">
+    <div class="section-tag">Section 3 of 5</div>
+    <div class="section-title">Self reflection</div>
+
+    <div class="q-block" id="q6" data-required="textarea">
+      <div class="q-label"><span class="q-num">6.</span><span>What do you currently feel most confident in?<span class="required">*</span></span></div>
+      <textarea name="q6" placeholder="Skills, processes, tools — anything you feel solid on..."></textarea>
+      <div class="field-error">Please share your thoughts.</div>
+    </div>
+
+    <div class="q-block" id="q7" data-required="textarea">
+      <div class="q-label"><span class="q-num">7.</span><span>What areas do you still want more support, practice, or coaching in?<span class="required">*</span></span></div>
+      <textarea name="q7" placeholder="Be honest — this helps us support you better..."></textarea>
+      <div class="field-error">Please share your thoughts.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section-card">
+    <div class="section-tag">Section 4 of 5</div>
+    <div class="section-title">Improving onboarding</div>
+
+    <div class="q-block" id="q8" data-required="textarea">
+      <div class="q-label"><span class="q-num">8.</span><span>If you could improve one thing about onboarding, what would it be?<span class="required">*</span></span></div>
+      <textarea name="q8" placeholder="No wrong answers here — we genuinely want to know..."></textarea>
+      <div class="field-error">Please share your thoughts.</div>
+    </div>
+
+    <div class="q-block" id="q9">
+      <div class="q-label"><span class="q-num">9.</span><span>Were there sessions, tools, or processes that felt unclear, overwhelming, or repetitive?</span></div>
+      <textarea name="q9" placeholder="Optional — but helpful if something stuck out..."></textarea>
+    </div>
+
+    <div class="q-block" id="q10">
+      <div class="q-label"><span class="q-num">10.</span><span>Was there anything you wish had been covered more deeply?</span></div>
+      <textarea name="q10" placeholder="Topics, tools, scenarios you wanted more time on..."></textarea>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section-card">
+    <div class="section-tag">Section 5 of 5</div>
+    <div class="section-title">Future wishlist</div>
+
+    <div class="q-block" id="q11">
+      <div class="q-label"><span class="q-num">11.</span><span>If you could add one thing to future onboarding cohorts, what would it be?</span></div>
+      <textarea name="q11" placeholder="New sessions, resources, formats, activities..."></textarea>
+    </div>
+
+    <div class="q-block" id="q12">
+      <div class="q-label"><span class="q-num">12.</span><span>Any additional feedback, thoughts, or ideas?</span></div>
+      <textarea name="q12" placeholder="Anything else on your mind..."></textarea>
+    </div>
+  </div>
+
+  <!-- THANK YOU (hidden until submit) -->
+  <div class="thank-you" id="thank-you">
+    <div class="ty-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+    <h2>Thank you!</h2>
+    <p>Your feedback has been recorded. It means a lot and will genuinely help us improve the onboarding experience for future SDM team members.</p>
+  </div>
+
+  <div class="submit-area" style="padding:0; margin-bottom:16px;" id="submit-area">
+    <button type="submit" class="submit-btn">Submit feedback →</button>
+  </div>
+
+</div>
+</form>
+
+<div class="bottombar"></div>
+
+<script>
+const form = document.getElementById('survey-form');
+const progressFill = document.getElementById('progress-fill');
+const progressText = document.getElementById('progress-text');
+const progressPct = document.getElementById('progress-pct');
+
+const requiredBlocks = [...document.querySelectorAll('[data-required]')];
+const allInputs = [...document.querySelectorAll('input, textarea')];
+
+function countAnswered() {
+  let answered = 0;
+  requiredBlocks.forEach(block => {
+    const type = block.dataset.required;
+    if (type === 'scale') {
+      if (document.querySelector(`input[name="${block.id}"]:checked`)) answered++;
+    } else if (type === 'checkbox') {
+      if (document.querySelector(`input[name="q4"]:checked`)) answered++;
+    } else if (type === 'text') {
+      const inp = block.querySelector('input[type="text"]');
+      if (inp && inp.value.trim()) answered++;
+    } else if (type === 'textarea') {
+      const ta = block.querySelector('textarea');
+      if (ta && ta.value.trim()) answered++;
+    }
+  });
+  return answered;
+}
+
+function updateProgress() {
+  const total = requiredBlocks.length;
+  const done = countAnswered();
+  const pct = Math.round((done / total) * 100);
+  progressFill.style.width = pct + '%';
+  progressPct.textContent = pct + '%';
+  if (pct === 0) progressText.textContent = 'Getting started';
+  else if (pct < 40) progressText.textContent = 'Nice start — keep going';
+  else if (pct < 75) progressText.textContent = 'Halfway there';
+  else if (pct < 100) progressText.textContent = 'Almost done!';
+  else progressText.textContent = 'All required questions answered ✓';
+}
+
+allInputs.forEach(el => el.addEventListener('input', updateProgress));
+allInputs.forEach(el => el.addEventListener('change', updateProgress));
+
+// Checkbox visual state
+document.querySelectorAll('.cb-item input[type="checkbox"]').forEach(cb => {
+  cb.addEventListener('change', function() {
+    this.closest('.cb-item').classList.toggle('checked', this.checked);
+    updateProgress();
+  });
+});
+
+function validateForm() {
+  let valid = true;
+  requiredBlocks.forEach(block => {
+    const type = block.dataset.required;
+    let ok = false;
+    if (type === 'scale') {
+      ok = !!document.querySelector(`input[name="${block.id}"]:checked`);
+    } else if (type === 'checkbox') {
+      ok = !!document.querySelector('input[name="q4"]:checked');
+    } else if (type === 'text') {
+      const inp = block.querySelector('input[type="text"]');
+      ok = inp && inp.value.trim().length > 0;
+    } else if (type === 'textarea') {
+      const ta = block.querySelector('textarea');
+      ok = ta && ta.value.trim().length > 0;
+    }
+    block.classList.toggle('has-error', !ok);
+    if (!ok) valid = false;
+  });
+  return valid;
+}
+
+function collectData() {
+  const data = {};
+  data.name = form.querySelector('input[name="name"]').value || 'Anonymous';
+  for (let i = 1; i <= 2; i++) {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    data[`q${i}`] = sel ? sel.value : '';
+  }
+  data.q3 = form.querySelector('input[name="q3"]').value;
+  const checks = [...document.querySelectorAll('input[name="q4"]:checked')].map(c => c.value);
+  data.q4 = checks.join(', ');
+  for (let i = 5; i <= 12; i++) {
+    const ta = form.querySelector(`textarea[name="q${i}"]`);
+    data[`q${i}`] = ta ? ta.value : '';
+  }
+  return data;
+}
+
+function downloadResponses(data) {
+  const lines = [
+    '=== MEDABLE SDM ONBOARDING FEEDBACK ===',
+    `Submitted: ${new Date().toLocaleString()}`,
+    '',
+    `Respondent: ${data.name}`,
+    '',
+    '--- SECTION 1: Overall Experience ---',
+    `Q1. Onboarding rating: ${data.q1}/10`,
+    `Q2. Preparedness rating: ${data.q2}/10`,
+    `Q3. Most confidence-building part: ${data.q3}`,
+    '',
+    '--- SECTION 2: Most Valuable Sessions ---',
+    `Q4. Most valuable sessions: ${data.q4}`,
+    `Q5. Why those sessions: ${data.q5}`,
+    '',
+    '--- SECTION 3: Self Reflection ---',
+    `Q6. Most confident in: ${data.q6}`,
+    `Q7. Wants more support in: ${data.q7}`,
+    '',
+    '--- SECTION 4: Improving Onboarding ---',
+    `Q8. One improvement: ${data.q8}`,
+    `Q9. Unclear/overwhelming/repetitive: ${data.q9 || '(no response)'}`,
+    `Q10. Wished covered more deeply: ${data.q10 || '(no response)'}`,
+    '',
+    '--- SECTION 5: Future Wishlist ---',
+    `Q11. One addition for future cohorts: ${data.q11 || '(no response)'}`,
+    `Q12. Additional feedback: ${data.q12 || '(no response)'}`,
+  ];
+
+  const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Medable_Onboarding_Feedback_${data.name.replace(/\s+/g,'_')}_${new Date().toISOString().slice(0,10)}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  if (!validateForm()) {
+    const firstError = document.querySelector('.has-error');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const btn = form.querySelector('.submit-btn');
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  const formData = new FormData(form);
+
+  try {
+    const res = await fetch('https://formspree.io/f/xpqbvpzk', {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (res.ok) {
+      document.querySelectorAll('.section-card').forEach(c => c.style.display = 'none');
+      document.getElementById('submit-area').style.display = 'none';
+      document.getElementById('thank-you').style.display = 'block';
+      progressFill.style.width = '100%';
+      progressPct.textContent = '100%';
+      progressText.textContent = 'Submitted ✓';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      btn.textContent = 'Submit feedback →';
+      btn.disabled = false;
+      alert('Something went wrong — please try again.');
+    }
+  } catch (err) {
+    btn.textContent = 'Submit feedback →';
+    btn.disabled = false;
+    alert('Network error — please check your connection and try again.');
+  }
+});
+</script>
+</body>
+</html>
